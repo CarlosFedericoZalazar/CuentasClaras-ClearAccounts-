@@ -46,3 +46,15 @@ export const loginUserService = async (email, password) => {
   const { data, error } = await supabaseAuth.auth.signInWithPassword({ email, password });
   return { data, error };
 };
+
+export const getUserService = async (token) => {
+  const {
+    data: { user },
+    error,
+  } = await supabaseAdmin.auth.getUser(token);
+
+  if (error) throw new Error(error.message);
+  if (!user) throw new Error("Usuario no encontrado");
+
+  return user;
+};
