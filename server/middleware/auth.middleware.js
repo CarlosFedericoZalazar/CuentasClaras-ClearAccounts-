@@ -1,4 +1,4 @@
-import { getUserService } from "../service/user.service.js";
+import { registrarUsuarioService, verificarUsuarioService, loginUserService } from "../service/user.service.js";
 
 export const authMiddleware = async (req, res, next) => {
   const authHeader = req.headers.authorization;
