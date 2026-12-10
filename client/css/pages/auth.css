@@ -1,0 +1,68 @@
+/* =========================================
+   ESTILOS DE LOGIN Y REGISTRO (css/pages/auth.css)
+   ========================================= */
+
+.auth-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-main header h1 {
+    font-size: 2.5rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    margin-top: 0;
+}
+
+.auth-main {
+    text-align: center;
+    margin: 1rem;
+    padding: 2rem;
+    color: #fff;
+    width: 100%;
+    max-width: 400px;
+    background-color: #2C3E50;
+    border-radius: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+#div-nombre {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.label-inputs {
+    margin-bottom: 0.1rem;
+    font-size: 1rem;
+    color: #333;
+    align-self: flex-start;
+}
+
+@media (max-width: 480px) {
+    .auth-main {
+        align-items: start;
+        width: 95%;
+        max-width: none;
+        padding: 1.5rem 1rem;
+        border-radius: 5px;
+        box-shadow: none;
+        border: none;
+    }
+
+    .auth-body {
+        align-items: flex-start;
+    }
+
+    .auth-main header h1 {
+        font-size: 2rem;
+    }
+
+    #div-nombre {
+        flex-direction: column;
+    }
+}

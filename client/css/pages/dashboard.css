@@ -1,0 +1,290 @@
+/* =========================================
+   DASHBOARD (css/pages/dashboard.css)
+   ========================================= */
+
+/* --- Barra de navegación superior --- */
+.navbar {
+    background-color: #1d6bf3;
+    color: #ffffff;
+    height: 64px;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#header-image {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    border-radius: 6px;
+    background-color: #ffffff;
+    padding: 2px;
+}
+
+.app-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.account-badge {
+    background-color: rgba(255, 255, 255, 0.18);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+/* --- Contenedor central --- */
+.dashboard-container {
+    max-width: 640px;
+    margin: 2.5rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* --- Tarjeta de Resumen (Cuenta Personal) --- */
+.summary-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 1.75rem;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-title-group h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.period-badge {
+    background-color: #f1f5f9;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+}
+
+.balance-display {
+    margin-bottom: 1rem;
+}
+
+.balance-label, .spent-label {
+    font-size: 0.85rem;
+    color: #64748b;
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
+.balance-amount {
+    margin: 0;
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #16a34a;
+    letter-spacing: -0.02em;
+}
+
+.spent-display {
+    margin-bottom: 1.25rem;
+}
+
+.spent-amount {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* --- Barra de progreso --- */
+.progress-wrapper {
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background-color: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: #ef5350;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.progress-caption {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* --- Lista de Movimientos Recientes --- */
+.movements-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.movements-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.movements-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.movement-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.movement-item:last-child {
+    border-bottom: none;
+}
+
+.movement-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.movement-icon {
+    font-size: 1.2rem;
+    background-color: #f8fafc;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.movement-title {
+    font-weight: 600;
+    color: #0f172a;
+    font-size: 0.95rem;
+}
+
+.movement-category {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.movement-date {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.movement-amount {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.movement-amount.is-expense {
+    color: #ef5350;
+}
+
+.movement-amount.is-income {
+    color: #16a34a;
+}
+
+.user-profile-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+}
+
+.user-profile-pill:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.user-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+
+/* --- Responsivo móvil --- */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0 1rem;
+    }
+
+    .account-badge {
+        display: none;
+    }
+
+    .dashboard-container {
+        margin: 1.5rem auto;
+    }
+
+    .card-actions {
+        flex-direction: column;
+    }
+
+    .movement-date {
+        display: none;
+    }
+}

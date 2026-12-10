@@ -7,24 +7,25 @@
     <link rel="stylesheet" href="./css/main.css">
     <link rel="icon" type="image/x-icon" href="./img/icono.png">
 </head>
-<body>
-    <main>
+<body class="auth-body">
+    <main class="auth-main">
         <header>
             <h1>
                 INICIO
             </h1>
         </header>
         <form id="form-login">
-             <label class="label-inputs" for="email">Correo electrónico:</label>
+            <label class="label-inputs" for="email">Correo electrónico:</label>
             <input class="text-input" type="email" id="email" name="email" placeholder="tu@email.com" required>
             
             <label class="label-inputs" for="password">Password:</label>
             <input class="text-input" type="password" id="password" name="password" placeholder="password" required>
-            <button type="submit" id="ingresarBtn">Ingresar</button>
+            
+            <button type="submit" id="ingresarBtn" class="btn-auth">Ingresar</button>
 
             <div class="links">
                 <a href="#">No recuerdo usuario / contraseña</a>
-                <a href="registro.html">REGISTRARSE</a>
+                <a href="./pages/registro.html">REGISTRARSE</a>
             </div>
         </form>
     </main>

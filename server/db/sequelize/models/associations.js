@@ -2,7 +2,7 @@ import { Usuario } from './Usuario.js';
 import { Cuenta } from './Cuenta.js';
 import { CuentaUsuario } from './CuentaUsuario.js';
 import { Categoria } from './Categoria.js';
-import { Gasto } from './Gasto.js';
+import { Movimiento } from './Movimiento.js';
 
 // Usuario <-> Cuenta (Creador)
 Usuario.hasMany(Cuenta, { foreignKey: 'creado_por', as: 'cuentasCreadas' });
@@ -26,16 +26,16 @@ Cuenta.belongsToMany(Usuario, {
 Cuenta.hasMany(Categoria, { foreignKey: 'cuenta_id', as: 'categorias' });
 Categoria.belongsTo(Cuenta, { foreignKey: 'cuenta_id', as: 'cuenta' });
 
-// Cuenta <-> Gasto
-Cuenta.hasMany(Gasto, { foreignKey: 'cuenta_id', as: 'gastos' });
-Gasto.belongsTo(Cuenta, { foreignKey: 'cuenta_id', as: 'cuenta' });
+// Cuenta <-> Movimiento
+Cuenta.hasMany(Movimiento, { foreignKey: 'cuenta_id', as: 'movimientos' });
+Movimiento.belongsTo(Cuenta, { foreignKey: 'cuenta_id', as: 'cuenta' });
 
-// Usuario <-> Gasto (Pagador)
-Usuario.hasMany(Gasto, { foreignKey: 'pagado_por', as: 'gastosPagados' });
-Gasto.belongsTo(Usuario, { foreignKey: 'pagado_por', as: 'pagador' });
+// Usuario <-> Movimiento (Usuario)
+Usuario.hasMany(Movimiento, { foreignKey: 'usuario_id', as: 'movimientos' });
+Movimiento.belongsTo(Usuario, { foreignKey: 'usuario_id', as: 'usuario' });
 
-// Categoria <-> Gasto
-Categoria.hasMany(Gasto, { foreignKey: 'categoria_id', as: 'gastos' });
-Gasto.belongsTo(Categoria, { foreignKey: 'categoria_id', as: 'categoria' });
+// Categoria <-> Movimiento
+Categoria.hasMany(Movimiento, { foreignKey: 'categoria_id', as: 'movimientos' });
+Movimiento.belongsTo(Categoria, { foreignKey: 'categoria_id', as: 'categoria' });
 
-export { Usuario, Cuenta, CuentaUsuario, Categoria, Gasto };
+export { Usuario, Cuenta, CuentaUsuario, Categoria, Movimiento };

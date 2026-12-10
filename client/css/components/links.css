@@ -1,3 +1,8 @@
+/* =========================================
+   ENLACES (css/components/links.css)
+   ========================================= */
+
+/* --- Tus enlaces de Login/Registro (intactos) --- */
 .links {
     margin-top: 1rem;
     font-size: 0.85rem;
@@ -11,5 +16,34 @@
 }
 
 .links a:hover {
+    text-decoration: underline;
+}
+
+/* --- Enlaces del Dashboard --- */
+.config-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.config-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.view-all-link {
+    color: #1d6bf3;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.view-all-link:hover {
     text-decoration: underline;
 }

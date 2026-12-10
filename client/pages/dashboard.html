@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/main.css">
+    <title>CuentasClaras - Dashboard</title>
+</head>
+
+<body>
+    <!-- Barra de navegación superior -->
+    <header class="navbar">
+        <div class="navbar-brand">
+            <img src="../img/icono.png" alt="Logo CuentasClaras" id="header-image">
+            <span class="app-title">Mi Cuenta</span>
+            <span class="account-badge">Cuenta Personal</span>
+        </div>
+
+        <nav class="navbar-actions" id="header-user">
+            <button type="button" id="btn-notificaciones" class="icon-btn" aria-label="Notificaciones">
+                🔔
+            </button>
+            <div class="user-profile-pill">
+                <span id="user-name" class="user-name">Usuario</span>
+                <img src="../img/avatar-default.jpeg" alt="Foto de perfil" class="user-avatar">
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="dashboard-container">
+        <!-- Tarjeta de resumen de la cuenta -->
+        <section id="section-cuenta-personal" class="summary-card">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="wallet-icon">💳</span>
+                    <h2>Cuenta Personal</h2>
+                </div>
+                <span class="period-badge">Mes actual</span>
+            </div>
+
+            <div class="balance-display">
+                <span class="balance-label">Dinero restante</span>
+                <p id="dinero-restante" class="balance-amount">$800</p>
+            </div>
+
+            <div class="spent-display">
+                <span class="spent-label">Total gastado al mes</span>
+                <p id="total-gastado" class="spent-amount">$1.020</p>
+            </div>
+
+            <!-- Barra de progreso visual del presupuesto -->
+            <div class="progress-wrapper">
+                <div class="progress-bar-bg">
+                    <div id="barra-progreso" class="progress-bar-fill" style="width: 23%;"></div>
+                </div>
+                <p class="progress-caption">
+                    <span id="texto-gastado">$1.020 gastados</span> • <span id="texto-disponible">$800
+                        disponibles</span>
+                </p>
+            </div>
+
+            <!-- Botones de acción principal -->
+            <div id="btn-cuenta-personal" class="card-actions">
+                <button type="button" id="btn-registrar-gasto" class="btn btn-expense">
+                    <span>−</span> Registrar gasto
+                </button>
+                <button type="button" id="btn-ingresar-dinero" class="btn btn-income">
+                    <span>+</span> Ingresar dinero
+                </button>
+            </div>
+        </section>
+
+        <!-- Sección de movimientos recientes -->
+        <section id="section-movimientos" class="movements-section">
+            <div class="movements-header">
+                <h3>Movimientos recientes</h3>
+                <a href="#" id="ver-todos-movimientos" class="view-all-link">Ver todos</a>
+            </div>
+
+            <ul id="lista-movimientos" class="movements-list">
+                <!-- Ejemplo de gasto -->
+                <li class="movement-item">
+                    <div class="movement-info">
+                        <span class="movement-icon">🛒</span>
+                        <div class="movement-details">
+                            <span class="movement-title">Supermercado</span>
+                            <span class="movement-category">• Alimentos</span>
+                        </div>
+                    </div>
+                    <span class="movement-date">Hoy, 14:30</span>
+                    <span class="movement-amount is-expense">-$120</span>
+                </li>
+
+                <!-- Ejemplo de ingreso -->
+                <li class="movement-item">
+                    <div class="movement-info">
+                        <span class="movement-icon">💰</span>
+                        <div class="movement-details">
+                            <span class="movement-title">Depósito</span>
+                            <span class="movement-category">• Sueldo</span>
+                        </div>
+                    </div>
+                    <span class="movement-date">Ayer, 10:15</span>
+                    <span class="movement-amount is-income">+$500</span>
+                </li>
+            </ul>
+        </section>
+    </main>
+    <script type="module" src="../js/dashboard.js"></script>
+</body>
+
+</html>
