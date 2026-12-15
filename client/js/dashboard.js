@@ -10,12 +10,15 @@ export const DOM = {
     barraProgreso: document.getElementById('barra-progreso'),
     listaMovimientos: document.getElementById('lista-movimientos'),
     btnRegistrarGasto: document.getElementById('btn-registrar-gasto'),
-    btnIngresarDinero: document.getElementById('btn-ingresar-dinero')
+    btnIngresarDinero: document.getElementById('btn-ingresar-dinero'),
+    nameUserHeader: document.getElementById('user-name')
 };
 
 // 2. Función encargada de pintar los números y la lista en el HTML
 export function renderizarDashboard(datos) {
-    const { totalIngresos, totalGastos, dineroRestante, movimientos } = datos;
+    console.log('Datos del dashboard:', datos);
+    DOM.nameUserHeader.textContent = datos.usuario.nombre;
+    const { totalIngresos, totalGastos, dineroRestante, movimientos } = datos.resumen;
 
     // Pintar montos (si es nuevo, todo llega en 0)
     DOM.dineroRestante.textContent = `$${dineroRestante}`;
@@ -30,7 +33,7 @@ export function renderizarDashboard(datos) {
     DOM.barraProgreso.style.width = `${porcentaje}%`;
 
     // Pintar lista de movimientos o mensaje de estado vacío
-    if (movimientos.length === 0) {
+    if (datos.movimientos.length === 0) {
         DOM.listaMovimientos.innerHTML = `
             <li class="movement-item" style="justify-content: center; color: #64748b;">
                 Aún no tienes movimientos este mes. ¡Registra tu primer ingreso!

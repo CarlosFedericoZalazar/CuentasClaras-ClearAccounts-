@@ -15,7 +15,7 @@ export const Usuario = sequelize.define(
     creado_en: { type: DataTypes.DATE, defaultValue: DataTypes.NOW },
   },
   {
-    tableName: 'usuarios',
+    tableName: 'usuario',
     timestamps: false,
   }
 );

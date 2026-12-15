@@ -138,3 +138,4 @@ export const getUserService = async (token) => {
 
   return user;
 };
+

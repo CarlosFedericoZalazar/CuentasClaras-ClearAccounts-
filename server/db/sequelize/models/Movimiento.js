@@ -11,10 +11,6 @@ export const Movimiento = sequelize.define('Movimiento', {
     type: DataTypes.INTEGER,
     allowNull: false
   },
-  usuario_id: {
-    type: DataTypes.INTEGER,
-    allowNull: false
-  },
   categoria_id: {
     type: DataTypes.INTEGER,
     allowNull: true // Opcional para los ingresos
@@ -37,6 +33,6 @@ export const Movimiento = sequelize.define('Movimiento', {
     defaultValue: DataTypes.NOW
   }
 }, {
-  tableName: 'movimientos',
+  tableName: 'movimiento',
   timestamps: false
 });

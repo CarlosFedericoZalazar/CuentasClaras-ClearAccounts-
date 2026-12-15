@@ -72,7 +72,7 @@ Estados: ✅ hecho · 🟨 en progreso · ⬜ pendiente
 El `id` es el mismo de `auth.users` (Supabase Auth guarda la contraseña y la sesión; esta tabla guarda los datos de perfil).
 
 ```sql
-create table public.usuarios (
+create table public.usuario (
   id uuid not null primary key,
   name text,
   last_name text,

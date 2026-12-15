@@ -12,7 +12,7 @@ export const Cuenta = sequelize.define(
     creado_en: { type: DataTypes.DATE, defaultValue: DataTypes.NOW },
   },
   {
-    tableName: 'cuentas',
+    tableName: 'cuenta',
     timestamps: false,
   }
 );

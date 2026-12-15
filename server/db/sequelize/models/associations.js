@@ -27,15 +27,15 @@ Cuenta.hasMany(Categoria, { foreignKey: 'cuenta_id', as: 'categorias' });
 Categoria.belongsTo(Cuenta, { foreignKey: 'cuenta_id', as: 'cuenta' });
 
 // Cuenta <-> Movimiento
-Cuenta.hasMany(Movimiento, { foreignKey: 'cuenta_id', as: 'movimientos' });
+Cuenta.hasMany(Movimiento, { foreignKey: 'cuenta_id', as: 'movimiento' });
 Movimiento.belongsTo(Cuenta, { foreignKey: 'cuenta_id', as: 'cuenta' });
 
 // Usuario <-> Movimiento (Usuario)
-Usuario.hasMany(Movimiento, { foreignKey: 'usuario_id', as: 'movimientos' });
-Movimiento.belongsTo(Usuario, { foreignKey: 'usuario_id', as: 'usuario' });
+// Usuario.hasMany(Movimiento, { foreignKey: 'usuario_id', as: 'movimiento' });
+// Movimiento.belongsTo(Usuario, { foreignKey: 'usuario_id', as: 'usuario' });
 
 // Categoria <-> Movimiento
-Categoria.hasMany(Movimiento, { foreignKey: 'categoria_id', as: 'movimientos' });
+Categoria.hasMany(Movimiento, { foreignKey: 'categoria_id', as: 'movimiento' });
 Movimiento.belongsTo(Categoria, { foreignKey: 'categoria_id', as: 'categoria' });
 
 export { Usuario, Cuenta, CuentaUsuario, Categoria, Movimiento };

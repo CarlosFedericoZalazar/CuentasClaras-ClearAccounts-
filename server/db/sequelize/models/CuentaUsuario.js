@@ -10,7 +10,7 @@ export const CuentaUsuario = sequelize.define(
     unido_en: { type: DataTypes.DATE, defaultValue: DataTypes.NOW },
   },
   {
-    tableName: 'cuenta_usuarios',
+    tableName: 'cuenta_usuario',
     timestamps: false,
   }
 );

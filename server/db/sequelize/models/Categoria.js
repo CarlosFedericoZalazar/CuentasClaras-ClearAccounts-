@@ -11,7 +11,7 @@ export const Categoria = sequelize.define(
     cuenta_id: { type: DataTypes.INTEGER.UNSIGNED, allowNull: true },
   },
   {
-    tableName: 'categorias',
+    tableName: 'categoria',
     timestamps: false,
   }
 );

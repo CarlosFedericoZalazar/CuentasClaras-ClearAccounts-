@@ -1,17 +1,34 @@
-export async function obtenerResumenCuenta() {
-    // Simulamos la respuesta inicial de un usuario recién creado:
-    return {
-        totalIngresos: 0,
-        totalGastos: 0,
-        dineroRestante: 0,
-        movimientos: []
-    };
+// Ajusta el puerto (ej. 3000) y la ruta según lo que tengas en tu server/app.js
+const API_BASE_URL = "http://localhost:3000";
 
-    /* Cuando conectes tu backend real:
+export async function obtenerResumenCuenta() {
     const token = localStorage.getItem('token');
-    const res = await fetch('http://localhost:3000/api/cuentas/personal/resumen', {
-        headers: { 'Authorization': `Bearer ${token}` }
+
+    // Si no hay sesión iniciada, redirige al login
+    if (!token) {
+        window.location.href = '../../login.html';
+        return;
+    }
+
+    const response = await fetch(`${API_BASE_URL}/api/auth/resumen`, {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+        }
     });
-    return await res.json();
-    */
+
+    // Si el token expiró o es inválido
+    if (response.status === 401 || response.status === 403) {
+        localStorage.removeItem('token');
+        window.location.href = '../../login.html';
+        return;
+    }
+
+    if (!response.ok) {
+        throw new Error(`Error del servidor: ${response.status}`);
+    }
+
+    return await response.json();
 }
+
