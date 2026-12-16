@@ -24,7 +24,7 @@
             </button>
             <div class="user-profile-pill">
                 <span id="user-name" class="user-name">Usuario</span>
-                <img src="../img/avatar-default.jpeg" alt="Foto de perfil" class="user-avatar">
+                <img id="user-avatar" src="../img/avatar-default.jpeg" alt="Foto de perfil" class="user-avatar">
             </div>
 
         </nav>
@@ -110,6 +110,44 @@
             </ul>
         </section>
     </main>
+    
+    
+    
+    <!-- Modal para Gastos e Ingresos -->
+    <dialog id="modal-movimiento" class="modal">
+        <form id="form-movimiento" class="modal-form">
+            <div class="modal-header">
+                <h3 id="modal-titulo">Registrar gasto</h3>
+                <button type="button" id="btn-cerrar-modal" class="close-btn" aria-label="Cerrar">&times;</button>
+            </div>
+
+            <!-- Campo oculto para saber si es 'gasto' o 'ingreso' -->
+            <input type="hidden" id="movimiento-tipo" name="tipo" value="gasto">
+
+            <div class="form-group">
+                <label for="movimiento-monto">Monto ($)</label>
+                <input type="number" id="movimiento-monto" name="monto" step="0.01" min="0.01" placeholder="0.00" required>
+            </div>
+
+            <div class="form-group">
+                <label for="movimiento-descripcion">Descripción</label>
+                <input type="text" id="movimiento-descripcion" name="descripcion" placeholder="Ej: Supermercado" required>
+            </div>
+
+            <div class="form-group">
+                <label for="movimiento-categoria">Categoría</label>
+                <select id="movimiento-categoria" name="categoria" required>
+                    <!-- Las opciones se cargan dinámicamente según sea gasto o ingreso -->
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="btn-cancelar-modal" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" id="btn-guardar-movimiento" class="btn btn-expense">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
     <script type="module" src="../js/dashboard.js"></script>
 </body>
 

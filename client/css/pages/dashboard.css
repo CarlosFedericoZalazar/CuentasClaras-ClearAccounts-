@@ -1,3 +1,5 @@
+@import '../components/modal.css';
+
 /* =========================================
    DASHBOARD (css/pages/dashboard.css)
    ========================================= */
@@ -266,6 +268,7 @@
 }
 
 
+
 /* --- Responsivo móvil --- */
 @media (max-width: 480px) {
     .navbar {
@@ -288,3 +291,4 @@
         display: none;
     }
 }
+

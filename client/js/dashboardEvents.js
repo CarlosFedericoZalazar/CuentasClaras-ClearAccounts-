@@ -1,11 +1,30 @@
+import { abrirModalMovimiento, cerrarModalMovimiento } from './dashboardRender.js';
+
 export function inicializarEventos(DOM) {
-    DOM.btnRegistrarGasto.addEventListener('click', () => {
-        console.log('Abrir modal para REGISTRAR GASTO');
-        // Aquí abriremos el modal en modo GASTO
+    // Abrir modal
+    DOM.btnRegistrarGasto.addEventListener('click', () => abrirModalMovimiento(DOM, 'gasto'));
+    DOM.btnIngresarDinero.addEventListener('click', () => abrirModalMovimiento(DOM, 'ingreso'));
+
+    // Cerrar modal (usando tus referencias o botones de cierre)
+    DOM.btnCerrarModal.addEventListener('click', () => cerrarModalMovimiento(DOM));
+    DOM.btnCancelarModal.addEventListener('click', () => cerrarModalMovimiento(DOM));
+
+    DOM.modal.addEventListener('click', (e) => {
+        if (e.target === DOM.modal) cerrarModalMovimiento(DOM);
     });
 
-    DOM.btnIngresarDinero.addEventListener('click', () => {
-        console.log('Abrir modal para INGRESAR DINERO');
-        // Aquí abriremos el modal en modo INGRESO
+    // Submit del formulario
+    DOM.form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nuevoMovimiento = {
+            tipo: DOM.inputTipo.value,
+            monto: parseFloat(DOM.form.monto.value),
+            descripcion: DOM.form.descripcion.value.trim(),
+            categoria: DOM.form.categoria.value
+        };
+
+        console.log('Listo para enviar al backend:', nuevoMovimiento);
+        // await crearMovimiento(nuevoMovimiento);
+        cerrarModalMovimiento(DOM);
     });
 }
