@@ -1,6 +1,6 @@
 // js/main.js
-import { loginUser } from "./js/api.js";
-import { validationFormatPass } from "./js/validaciones.js";
+import { loginUser } from "./js/services/api.js";
+import { validationFormatPass } from "./js/utils/validaciones.js";
 
 const DOM = {
   email: document.getElementById("email"),
@@ -23,6 +23,7 @@ DOM.form.addEventListener("submit", async (e) => {
   try {
     await loginUser(email, password);
     console.log("Login correcto, token guardado.");
+    window.location.href = "./pages/dashboard.html"; // Redirigir a la página protegida
     // Redirigir o llamar a la ruta protegida con middleware para obtener el usuario
   } catch (error) {
     alert(error.message || "No se pudo iniciar sesión.");

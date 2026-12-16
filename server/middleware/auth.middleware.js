@@ -17,6 +17,7 @@ export const authMiddleware = async (req, res, next) => {
     req.user = user;
     next();
   } catch (error) {
+    console.error("Error en authMiddleware:", error.message);
     return res.status(401).json({ ok: false, error: "Token inválido o expirado" });
   }
 };

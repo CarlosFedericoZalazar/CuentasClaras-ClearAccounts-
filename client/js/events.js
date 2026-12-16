@@ -1,6 +1,6 @@
-import { passwordsCoinciden } from './validaciones.js';
-import {mostrarExito, mostrarError} from './notificaciones.js';
-import { registrarUsuario } from './api.js';
+import { passwordsCoinciden } from './utils/validaciones.js';
+import {mostrarExito, mostrarError} from './utils/notificaciones.js';
+import { registrarUsuario } from '../js/services/api.js';
 
 export function activarMostrarPassword(boton, campo) {
   boton.addEventListener('click', () => {
@@ -38,7 +38,7 @@ export function activarRegistro(form, DOM) {
       mostrarExito(respuestaServidor.message); 
 
       setTimeout(() => {
-          window.location.href = './index.html';
+          window.location.href = '../index.html';
       }, 10000);
     } catch (error) {
       mostrarError('Error al registrar el usuario. Por favor, intenta nuevamente.');
