@@ -4,8 +4,12 @@ import {
   Usuario,
   Cuenta,
   CuentaUsuario,
+  Categoria,
+  Movimiento
 } from "../db/sequelize/models/associations.js";
 import { sequelize } from "../db/sequelize/connection.js";
+
+import { Op, fn, col } from 'sequelize';
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
@@ -137,5 +141,70 @@ export const getUserService = async (token) => {
   }
 
   return user;
+};
+
+// obtener el resumen de la cuenta personal del usuario
+export const getDashboardPersonalData = async (usuarioId) => {
+    // 1. Buscar la cuenta personal
+    const cuentaPersonal = await Cuenta.findOne({
+        where: { creado_por: usuarioId }
+    });
+
+    if (!cuentaPersonal) {
+        return {
+            cuentaId: null,
+            resumen: { totalIngresos: 0, totalGastos: 0, dineroRestante: 0 },
+            movimientos: []
+        };
+    }
+
+    // 2. Inicio del mes actual
+    const inicioMes = new Date();
+    inicioMes.setDate(1);
+    inicioMes.setHours(0, 0, 0, 0);
+
+    // 3. Calcular totales del mes
+    const totales = await Movimiento.findAll({
+        where: {
+            cuenta_id: cuentaPersonal.id,
+            fecha: { [Op.gte]: inicioMes }
+        },
+        attributes: [
+            'tipo',
+            [fn('SUM', col('monto')), 'total']
+        ],
+        group: ['tipo'],
+        raw: true
+    });
+
+    let totalIngresos = 0;
+    let totalGastos = 0;
+
+    totales.forEach(item => {
+        if (item.tipo === 'INGRESO') totalIngresos = Number(item.total);
+        if (item.tipo === 'GASTO') totalGastos = Number(item.total);
+    });
+
+    const dineroRestante = totalIngresos - totalGastos;
+
+    // 4. Últimos 5 movimientos
+    const movimientos = await Movimiento.findAll({
+        where: { cuenta_id: cuentaPersonal.id },
+        include: [
+            {
+                model: Categoria,
+                as: 'categoria',
+                attributes: ['nombre']
+            }
+        ],
+        order: [['fecha', 'DESC']],
+        limit: 5
+    });
+
+    return {
+        cuentaId: cuentaPersonal.id,
+        resumen: { totalIngresos, totalGastos, dineroRestante },
+        movimientos
+    };
 };
 

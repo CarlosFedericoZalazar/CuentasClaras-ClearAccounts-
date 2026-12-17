@@ -7,4 +7,5 @@ export const {
   verificarUsuarioService,
   loginUserService,
   getUserService,
+  getDashboardPersonalData,
 } = activeService;

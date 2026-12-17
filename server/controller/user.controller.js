@@ -1,4 +1,4 @@
-import { registrarUsuarioService, verificarUsuarioService, loginUserService } from "../service/user.service.js";
+import { registrarUsuarioService, verificarUsuarioService, loginUserService, getDashboardPersonalData } from "../service/user.service.js";
 import { generarToken, enviarEmailVerificacion, verificarToken } from "../tools/resend.mail.js";
 
 export const registerUser = async (req, res) => {
@@ -96,81 +96,17 @@ export const resumenCuentaUser = async (req, res) => {
   }
 };
 
-import { Op, fn, col } from 'sequelize';
-import { Movimiento, Cuenta, Categoria } from '../db/sequelize/models/associations.js';
-
 export const obtenerDashboardPersonal = async (req, res) => {
     try {
         const usuarioId = req.user.id;
-
-        // 1. Buscar la cuenta personal usando 'creado_por' (según tu associations.js)
-        // Nota: Si tu tabla Cuenta usa otro campo para distinguir personal/grupal (ej. es_grupal: false), ajústalo aquí
-        const cuentaPersonal = await Cuenta.findOne({
-            where: { creado_por: usuarioId }
-        });
-
-        if (!cuentaPersonal) {
-            return res.json({
-                usuario: {
-                    nombre: req.user.nombre,
-                    avatar: req.user.avatar_url
-                },
-                resumen: { totalIngresos: 0, totalGastos: 0, dineroRestante: 0 },
-                movimientos: []
-            });
-        }
-
-        // 2. Inicio del mes actual
-        const inicioMes = new Date();
-        inicioMes.setDate(1);
-        inicioMes.setHours(0, 0, 0, 0);
-
-        // 3. Calcular totales del mes de esa cuenta
-        const totales = await Movimiento.findAll({
-            where: {
-                cuenta_id: cuentaPersonal.id,
-                fecha: { [Op.gte]: inicioMes }
-            },
-            attributes: [
-                'tipo',
-                [fn('SUM', col('monto')), 'total']
-            ],
-            group: ['tipo'],
-            raw: true
-        });
-
-        let totalIngresos = 0;
-        let totalGastos = 0;
-
-        totales.forEach(item => {
-            if (item.tipo === 'INGRESO') totalIngresos = Number(item.total);
-            if (item.tipo === 'GASTO') totalGastos = Number(item.total);
-        });
-
-        const dineroRestante = totalIngresos - totalGastos;
-
-        // 4. Últimos 5 movimientos incluyendo la categoría con su alias 'categoria'
-        const movimientos = await Movimiento.findAll({
-            where: { cuenta_id: cuentaPersonal.id },
-            include: [
-                {
-                    model: Categoria,
-                    as: 'categoria',
-                    attributes: ['nombre'] // Si tienes columna 'icono' en Categoria.js, agrégala aquí: ['nombre', 'icono']
-                }
-            ],
-            order: [['fecha', 'DESC']],
-            limit: 5
-        });
+        const datosDashboard = await getDashboardPersonalData(usuarioId);
 
         res.json({
             usuario: {
                 nombre: req.user.nombre,
                 avatar: req.user.avatar_url
             },
-            cuentaId: cuentaPersonal.id,
-            resumen: { totalIngresos, totalGastos, dineroRestante },
-            movimientos
+            ...datosDashboard
         });
 
     } catch (error) {

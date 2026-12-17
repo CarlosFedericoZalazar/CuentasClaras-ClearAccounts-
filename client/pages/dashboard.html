@@ -12,23 +12,62 @@
 <body>
     <!-- Barra de navegación superior -->
     <header class="navbar">
-        <div class="navbar-brand">
-            <img src="../img/icono.png" alt="Logo CuentasClaras" id="header-image">
-            <span class="app-title">Mi Cuenta</span>
-            <span class="account-badge">Cuenta Personal</span>
-        </div>
+    <div class="navbar-brand">
+        <img src="../img/icono.png" alt="Logo CuentasClaras" id="header-image">
+        <span class="app-title">Mi Cuenta</span>
 
-        <nav class="navbar-actions" id="header-user">
-            <button type="button" id="btn-notificaciones" class="icon-btn" aria-label="Notificaciones">
-                🔔
+        <!-- DROPDOWN 1: Selector de Cuentas -->
+        <div class="dropdown">
+            <button type="button" id="btn-selector-cuenta" class="account-badge dropdown-trigger">
+                <span id="cuenta-activa-nombre">Cuenta Personal</span>
+                <span class="chevron">▾</span>
             </button>
-            <div class="user-profile-pill">
+
+            <div id="menu-cuentas" class="dropdown-menu dropdown-left">
+                <div class="dropdown-header">Tus cuentas</div>
+                <div id="lista-cuentas-menu">
+                    <button type="button" class="dropdown-item active" data-cuenta="personal">
+                        <span>💳 Cuenta Personal</span>
+                        <span>✓</span>
+                    </button>
+                    <!-- Aquí se inyectarán dinámicamente las cuentas compartidas -->
+                </div>
+                <hr class="dropdown-divider">
+                <button type="button" id="btn-crear-grupo" class="dropdown-item text-primary">
+                    + Crear cuenta compartida
+                </button>
+                <button type="button" id="btn-unirse-grupo" class="dropdown-item text-primary">
+                    # Unirse con código
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar-actions" id="header-user">
+        <button type="button" id="btn-notificaciones" class="icon-btn" aria-label="Notificaciones">
+            🔔
+        </button>
+
+        <!-- DROPDOWN 2: Perfil y Cerrar Sesión -->
+        <div class="dropdown">
+            <button type="button" id="btn-menu-usuario" class="user-profile-pill dropdown-trigger">
                 <span id="user-name" class="user-name">Usuario</span>
                 <img id="user-avatar" src="../img/avatar-default.jpeg" alt="Foto de perfil" class="user-avatar">
-            </div>
+                <span class="chevron">▾</span>
+            </button>
 
-        </nav>
-    </header>
+            <div id="menu-usuario" class="dropdown-menu dropdown-right">
+                <button type="button" id="btn-configuracion" class="dropdown-item">
+                    ⚙️ Configuración
+                </button>
+                <hr class="dropdown-divider">
+                <button type="button" id="btn-cerrar-sesion" class="dropdown-item text-danger">
+                    🚪 Cerrar sesión
+                </button>
+            </div>
+        </div>
+    </nav>
+</header>
 
     <!-- Contenido principal -->
     <main class="dashboard-container">
