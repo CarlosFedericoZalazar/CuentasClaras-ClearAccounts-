@@ -208,3 +208,44 @@ export const getDashboardPersonalData = async (usuarioId) => {
     };
 };
 
+export const registrarIngresoService = async ({
+  usuarioId,
+  cuentaId,
+  categoriaId,
+  monto,
+  descripcion,
+  fecha
+}) => {
+  // 1. Si no mandan cuentaId, buscamos la cuenta personal del usuario
+  let cuenta;
+  if (cuentaId) {
+    cuenta = await Cuenta.findByPk(cuentaId);
+  } else {
+    cuenta = await Cuenta.findOne({ where: { creado_por: usuarioId } });
+  }
+
+  if (!cuenta) {
+    throw new Error("Cuenta no encontrada para este usuario");
+  }
+
+  // 2. Validar que la categoría exista (si es opcional en tu BD, puedes envolver esto en un if)
+  if (categoriaId) {
+    const categoria = await Categoria.findByPk(categoriaId);
+    if (!categoria) {
+      throw new Error("La categoría seleccionada no existe");
+    }
+  }
+
+  // 3. Crear el ingreso en MySQL
+  const nuevoIngreso = await Movimiento.create({
+  cuenta_id: cuenta.id,
+  pagado_por: usuarioId, // <--- En lugar de usuario_id
+  categoria_id: categoriaId || null,
+  tipo: "INGRESO",
+  monto: Number(monto),
+  descripcion: descripcion?.trim() || "Ingreso",
+  fecha: fecha || new Date(),
+});
+
+  return nuevoIngreso;
+};

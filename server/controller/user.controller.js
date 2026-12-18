@@ -1,4 +1,4 @@
-import { registrarUsuarioService, verificarUsuarioService, loginUserService, getDashboardPersonalData } from "../service/user.service.js";
+import { registrarUsuarioService, verificarUsuarioService, loginUserService, getDashboardPersonalData, registrarIngresoService } from "../service/user.service.js";
 import { generarToken, enviarEmailVerificacion, verificarToken } from "../tools/resend.mail.js";
 
 export const registerUser = async (req, res) => {
@@ -113,4 +113,38 @@ export const obtenerDashboardPersonal = async (req, res) => {
         console.error('Error en dashboard:', error);
         res.status(500).json({ mensaje: 'Error al obtener datos del dashboard' });
     }
+};
+
+export const registrarIngreso = async (req, res) => {
+  try {
+    const usuarioId = req.user.id;
+    const { cuenta_id, categoria_id, monto, descripcion, fecha } = req.body;
+
+    // Validación básica del monto
+    if (monto === undefined || monto === null || isNaN(monto) || Number(monto) <= 0) {
+      return res.status(400).json({
+        mensaje: "El monto es obligatorio y debe ser mayor a 0",
+      });
+    }
+
+    const ingreso = await registrarIngresoService({
+      usuarioId,
+      cuentaId: cuenta_id,
+      categoriaId: categoria_id,
+      monto,
+      descripcion,
+      fecha,
+    });
+
+    res.status(201).json({
+      mensaje: "Ingreso registrado correctamente",
+      movimiento: ingreso,
+    });
+  } catch (error) {
+    console.error("Error al registrar ingreso:", error);
+    res.status(500).json({
+      mensaje: "Error al registrar el ingreso",
+      error: error.message,
+    });
+  }
 };

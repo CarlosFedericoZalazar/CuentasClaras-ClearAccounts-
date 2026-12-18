@@ -3,16 +3,20 @@ import { sequelize } from '../connection.js';
 
 export const Movimiento = sequelize.define('Movimiento', {
   id: {
-    type: DataTypes.INTEGER,
+    type: DataTypes.INTEGER.UNSIGNED,
     primaryKey: true,
     autoIncrement: true
   },
   cuenta_id: {
-    type: DataTypes.INTEGER,
+    type: DataTypes.INTEGER.UNSIGNED,
+    allowNull: false
+  },
+  pagado_por: {
+    type: DataTypes.INTEGER.UNSIGNED,
     allowNull: false
   },
   categoria_id: {
-    type: DataTypes.INTEGER,
+    type: DataTypes.INTEGER.UNSIGNED,
     allowNull: true // Opcional para los ingresos
   },
   tipo: {
@@ -21,15 +25,19 @@ export const Movimiento = sequelize.define('Movimiento', {
     defaultValue: 'GASTO'
   },
   monto: {
-    type: DataTypes.DECIMAL(10, 2),
+    type: DataTypes.DECIMAL(12, 2),
     allowNull: false
   },
   descripcion: {
-    type: DataTypes.STRING(150),
+    type: DataTypes.STRING(255),
     allowNull: false
   },
+  comprobante_url: {
+    type: DataTypes.TEXT,
+    allowNull: true
+  },
   fecha: {
-    type: DataTypes.DATE,
+    type: DataTypes.DATEONLY, // En tu MySQL es tipo DATE (YYYY-MM-DD)
     defaultValue: DataTypes.NOW
   }
 }, {
