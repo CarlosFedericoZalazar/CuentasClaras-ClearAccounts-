@@ -1,7 +1,15 @@
 import {
   abrirModalMovimiento,
   cerrarModalMovimiento,
+  abrirModalConfig,
+  cerrarModalConfig,
+  renderizarDashboard
 } from "./dashboardRender.js";
+
+import {
+  crearMovimiento,
+  obtenerResumenCuenta,
+} from "./services/dashboardApi.js";
 
 export function inicializarEventos(DOM) {
   // Abrir modal
@@ -12,7 +20,7 @@ export function inicializarEventos(DOM) {
     abrirModalMovimiento(DOM, "ingreso"),
   );
 
-  // Cerrar modal (usando tus referencias o botones de cierre)
+  // Cerrar modal
   DOM.btnCerrarModal.addEventListener("click", () =>
     cerrarModalMovimiento(DOM),
   );
@@ -24,45 +32,49 @@ export function inicializarEventos(DOM) {
     if (e.target === DOM.modal) cerrarModalMovimiento(DOM);
   });
 
-  // Submit del formulario
+  // Submit del formulario (único)
   DOM.form.addEventListener("submit", async (e) => {
     e.preventDefault();
+
+    const tipo = DOM.inputTipo.value; // 'gasto' o 'ingreso'
     const nuevoMovimiento = {
-      tipo: DOM.inputTipo.value,
       monto: parseFloat(DOM.form.monto.value),
       descripcion: DOM.form.descripcion.value.trim(),
-      categoria: DOM.form.categoria.value,
+      categoria_id: Number(DOM.form.categoria.value),
     };
 
-    console.log("Listo para enviar al backend:", nuevoMovimiento);
-    // await crearMovimiento(nuevoMovimiento);
-    cerrarModalMovimiento(DOM);
+    try {
+      await crearMovimiento(tipo, nuevoMovimiento);
+      cerrarModalMovimiento(DOM);
+
+      // Refrescar dashboard con los nuevos totales y movimientos
+      const datosActualizados = await obtenerResumenCuenta();
+      renderizarDashboard(DOM, datosActualizados);
+    } catch (error) {
+      console.error("Error al guardar movimiento:", error);
+      alert(error.message);
+    }
   });
 
-  //  eventos del dropdown
-  // Dentro de inicializarEventos(DOM) en dashboardEvents.js
-
+  // Eventos de los dropdowns
   const btnSelectorCuenta = document.getElementById("btn-selector-cuenta");
   const menuCuentas = document.getElementById("menu-cuentas");
 
   const btnMenuUsuario = document.getElementById("btn-menu-usuario");
   const menuUsuario = document.getElementById("menu-usuario");
 
-  // 1. Abrir/cerrar menú de cuentas
   btnSelectorCuenta.addEventListener("click", (e) => {
-    e.stopPropagation(); // Evita que el clic llegue al document y lo cierre al instante
-    menuUsuario.classList.remove("show"); // Cierra el otro menú si estaba abierto
+    e.stopPropagation();
+    menuUsuario.classList.remove("show");
     menuCuentas.classList.toggle("show");
   });
 
-  // 2. Abrir/cerrar menú de usuario
   btnMenuUsuario.addEventListener("click", (e) => {
     e.stopPropagation();
     menuCuentas.classList.remove("show");
     menuUsuario.classList.toggle("show");
   });
 
-  // 3. Cerrar ambos menús si se hace clic fuera de ellos
   document.addEventListener("click", (e) => {
     if (!menuCuentas.contains(e.target)) {
       menuCuentas.classList.remove("show");
@@ -72,9 +84,66 @@ export function inicializarEventos(DOM) {
     }
   });
 
-  // 4. Acción de cerrar sesión
+  // Cerrar sesión
   document.getElementById("btn-cerrar-sesion").addEventListener("click", () => {
-    localStorage.removeItem("token"); // O como guardes el JWT
+    localStorage.removeItem("token");
     window.location.href = "../index.html";
   });
+    // Abrir modal de configuración desde el dropdown
+  DOM.btnConfiguracion.addEventListener("click", () => {
+    menuUsuario.classList.remove("show");
+    abrirModalConfig(DOM);
+  });
+
+  // Cerrar modal de configuración
+  DOM.btnCerrarConfig.addEventListener("click", () => cerrarModalConfig(DOM));
+  DOM.btnCancelarConfig.addEventListener("click", () => cerrarModalConfig(DOM));
+  DOM.modalConfig.addEventListener("click", (e) => {
+    if (e.target === DOM.modalConfig) cerrarModalConfig(DOM);
+  });
+
+  // Vista previa instantánea del avatar al elegir archivo
+  DOM.inputAvatar.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      DOM.previewAvatar.src = URL.createObjectURL(file);
+    }
+  });
+
+  // Submit de configuración
+  DOM.formConfig.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const archivoAvatar = DOM.inputAvatar.files[0];
+    const passwordActual = DOM.inputPassActual.value.trim();
+    const passwordNueva = DOM.inputPassNueva.value.trim();
+
+    // Validación básica si intenta cambiar la contraseña
+    if ((passwordActual && !passwordNueva) || (!passwordActual && passwordNueva)) {
+      alert("Para cambiar la contraseña debes completar la contraseña actual y la nueva.");
+      return;
+    }
+
+    if (!archivoAvatar && !passwordNueva) {
+      alert("No realizaste ningún cambio.");
+      return;
+    }
+
+    // Usamos FormData porque puede incluir un archivo de imagen
+    const formData = new FormData();
+    if (archivoAvatar) formData.append("avatar", archivoAvatar);
+    if (passwordActual && passwordNueva) {
+      formData.append("passwordActual", passwordActual);
+      formData.append("passwordNueva", passwordNueva);
+    }
+
+    console.log("Listo para enviar al backend (FormData):", {
+      tieneAvatar: !!archivoAvatar,
+      cambiaPassword: !!passwordNueva
+    });
+
+    // Próximo paso: llamar a la función de dashboardApi.js que hace el PUT/PATCH
+    cerrarModalConfig(DOM);
+  });
+
 }

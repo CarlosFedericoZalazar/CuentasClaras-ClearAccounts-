@@ -1,10 +1,8 @@
-// Ajusta el puerto (ej. 3000) y la ruta según lo que tengas en tu server/app.js
 const API_BASE_URL = "http://localhost:3000";
 
 export async function obtenerResumenCuenta() {
     const token = localStorage.getItem('token');
 
-    // Si no hay sesión iniciada, redirige al login
     if (!token) {
         window.location.href = '../../login.html';
         return;
@@ -18,7 +16,6 @@ export async function obtenerResumenCuenta() {
         }
     });
 
-    // Si el token expiró o es inválido
     if (response.status === 401 || response.status === 403) {
         localStorage.removeItem('token');
         window.location.href = '../../login.html';
@@ -32,3 +29,36 @@ export async function obtenerResumenCuenta() {
     return await response.json();
 }
 
+// Función para obtener categorías desde el backend
+export async function obtenerCategorias(tipo) {
+  const token = localStorage.getItem('token');
+  const query = tipo ? `?tipo=${tipo.toUpperCase()}` : '';
+
+  const response = await fetch(`${API_BASE_URL}/api/auth/categorias${query}`, {
+    headers: { Authorization: `Bearer ${token}` }
+  });
+
+  if (!response.ok) throw new Error('Error al cargar categorías');
+  return await response.json();
+}
+
+// Función para crear un nuevo movimiento (ingreso o gasto)
+export async function crearMovimiento(tipo, datos) {
+  const token = localStorage.getItem('token');
+  const endpoint = tipo === 'ingreso' ? '/ingresos' : '/gastos';
+
+  const response = await fetch(`${API_BASE_URL}/api/auth${endpoint}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify(datos)
+  });
+
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error(data.error || data.mensaje || 'Error al registrar movimiento');
+  }
+  return data;
+}

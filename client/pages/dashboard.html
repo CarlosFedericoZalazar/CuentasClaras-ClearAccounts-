@@ -187,6 +187,44 @@
         </form>
     </dialog>
 
+    <!-- Modal para Configuración de Usuario -->
+    <dialog id="modal-configuracion" class="modal">
+    <form id="form-configuracion" class="modal-form">
+        <div class="modal-header">
+            <h3>Configuración de perfil</h3>
+            <button type="button" id="btn-cerrar-config" class="close-btn" aria-label="Cerrar">&times;</button>
+        </div>
+
+        <!-- Sección Avatar -->
+        <div class="avatar-upload-section">
+            <img id="preview-avatar" src="../img/avatar-default.jpeg" alt="Vista previa del avatar" class="avatar-preview">
+            <label for="config-avatar" class="btn-upload-avatar">
+                Cambiar foto de perfil
+            </label>
+            <input type="file" id="config-avatar" name="avatar" accept="image/png, image/jpeg, image/webp" hidden>
+        </div>
+
+        <hr class="config-divider">
+
+        <!-- Sección Cambiar Contraseña -->
+        <div class="config-field">
+            <label for="config-password-actual">Contraseña actual</label>
+            <input type="password" id="config-password-actual" name="passwordActual" placeholder="Solo si deseas cambiarla">
+        </div>
+
+        <div class="config-field">
+            <label for="config-password-nueva">Nueva contraseña</label>
+            <input type="password" id="config-password-nueva" name="passwordNueva" minlength="6" placeholder="Mínimo 6 caracteres">
+        </div>
+
+        <div class="modal-actions config-actions">
+            <button type="button" id="btn-cancelar-config" class="btn btn-config-cancel">Cancelar</button>
+            <button type="submit" id="btn-guardar-config" class="btn btn-config-save">Guardar cambios</button>
+        </div>
+    </form>
+</dialog>
+
+
     <script type="module" src="../js/dashboard.js"></script>
 </body>
 

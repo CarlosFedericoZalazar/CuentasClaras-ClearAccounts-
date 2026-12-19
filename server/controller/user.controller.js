@@ -1,4 +1,4 @@
-import { registrarUsuarioService, verificarUsuarioService, loginUserService, getDashboardPersonalData, registrarIngresoService } from "../service/user.service.js";
+import { registrarUsuarioService, verificarUsuarioService, loginUserService, getDashboardPersonalData, registrarIngresoService, registrarGastoService, obtenerCategoriasService } from "../service/user.service.js";
 import { generarToken, enviarEmailVerificacion, verificarToken } from "../tools/resend.mail.js";
 
 export const registerUser = async (req, res) => {
@@ -114,7 +114,7 @@ export const obtenerDashboardPersonal = async (req, res) => {
         res.status(500).json({ mensaje: 'Error al obtener datos del dashboard' });
     }
 };
-
+//REGISTRO INGRESO
 export const registrarIngreso = async (req, res) => {
   try {
     const usuarioId = req.user.id;
@@ -146,5 +146,50 @@ export const registrarIngreso = async (req, res) => {
       mensaje: "Error al registrar el ingreso",
       error: error.message,
     });
+  }
+};
+//REGISTRO GASTO
+export const registrarGasto = async (req, res) => {
+  try {
+    const usuarioId = req.user.id;
+    const { cuenta_id, categoria_id, monto, descripcion, fecha, comprobante_url } = req.body;
+
+    if (monto === undefined || monto === null || isNaN(monto) || Number(monto) <= 0) {
+      return res.status(400).json({
+        mensaje: "El monto es obligatorio y debe ser mayor a 0",
+      });
+    }
+
+    const gasto = await registrarGastoService({
+      usuarioId,
+      cuentaId: cuenta_id,
+      categoriaId: categoria_id,
+      monto,
+      descripcion,
+      fecha,
+      comprobanteUrl: comprobante_url,
+    });
+
+    res.status(201).json({
+      mensaje: "Gasto registrado correctamente",
+      movimiento: gasto,
+    });
+  } catch (error) {
+    console.error("Error al registrar gasto:", error);
+    res.status(500).json({
+      mensaje: "Error al registrar el gasto",
+      error: error.message,
+    });
+  }
+};
+// OBTENER CATEGORIAS
+export const obtenerCategorias = async (req, res) => {
+  try {
+    const { tipo } = req.query; // Opcional: ?tipo=INGRESO o ?tipo=GASTO
+    const categorias = await obtenerCategoriasService(tipo);
+    res.json(categorias);
+  } catch (error) {
+    console.error('Error al obtener categorías:', error);
+    res.status(500).json({ mensaje: 'Error al obtener las categorías' });
   }
 };

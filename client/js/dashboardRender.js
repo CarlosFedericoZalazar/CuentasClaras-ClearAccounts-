@@ -1,7 +1,4 @@
-const categorias = {
-    gasto: ['Alimentos', 'Transporte', 'Servicios', 'Ocio', 'Otros'],
-    ingreso: ['Sueldo', 'Transferencia', 'Venta', 'Otros']
-};
+import { obtenerCategorias } from './services/dashboardApi.js';
 
 export function renderizarDashboard(DOM, datos) {
     DOM.nameUserHeader.textContent = datos.usuario.nombre;
@@ -33,10 +30,28 @@ function renderizarMovimientos(DOM, movimientos) {
         `;
         return;
     }
-    // Aquí irá el .map() de los movimientos
+
+    DOM.listaMovimientos.innerHTML = movimientos
+        .map((mov) => {
+            const esIngreso = mov.tipo === 'INGRESO';
+            const signo = esIngreso ? '+' : '-';
+            const claseMonto = esIngreso ? 'amount-income' : 'amount-expense';
+            const nombreCategoria = mov.categoria?.nombre || 'Sin categoría';
+
+            return `
+                <li class="movement-item">
+                    <div class="movement-info">
+                        <strong>${mov.descripcion}</strong>
+                        <small>${nombreCategoria} • ${mov.fecha}</small>
+                    </div>
+                    <span class="${claseMonto}">${signo}$${Number(mov.monto)}</span>
+                </li>
+            `;
+        })
+        .join('');
 }
 
-export function abrirModalMovimiento(DOM, tipo) {
+export async function abrirModalMovimiento(DOM, tipo) {
     DOM.form.reset();
     DOM.inputTipo.value = tipo;
 
@@ -45,9 +60,17 @@ export function abrirModalMovimiento(DOM, tipo) {
     DOM.btnGuardar.textContent = esGasto ? 'Registrar gasto' : 'Ingresar dinero';
     DOM.btnGuardar.className = esGasto ? 'btn btn-expense' : 'btn btn-income';
 
-    DOM.selectCategoria.innerHTML = categorias[tipo]
-        .map(cat => `<option value="${cat.toLowerCase()}">${cat}</option>`)
-        .join('');
+    // Cargar categorías reales desde MySQL con el ID en el value
+    DOM.selectCategoria.innerHTML = '<option value="">Cargando...</option>';
+    try {
+        const categorias = await obtenerCategorias(tipo);
+        DOM.selectCategoria.innerHTML = categorias
+            .map(cat => `<option value="${cat.id}">${cat.nombre}</option>`)
+            .join('');
+    } catch (error) {
+        console.error('Error al cargar categorías:', error);
+        DOM.selectCategoria.innerHTML = '<option value="">Error al cargar</option>';
+    }
 
     DOM.modal.showModal();
 }
@@ -55,3 +78,16 @@ export function abrirModalMovimiento(DOM, tipo) {
 export function cerrarModalMovimiento(DOM) {
     DOM.modal.close();
 }
+
+// configuracion de usuario
+export function abrirModalConfig(DOM) {
+    DOM.formConfig.reset();
+    // Mostrar el avatar actual que tiene el header
+    DOM.previewAvatar.src = DOM.avatarUserHeader.src;
+    DOM.modalConfig.showModal();
+}
+
+export function cerrarModalConfig(DOM) {
+    DOM.modalConfig.close();
+}
+

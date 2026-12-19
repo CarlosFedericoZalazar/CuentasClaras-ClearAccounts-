@@ -1,5 +1,5 @@
 import express from "express";
-import {registerUser, loginUser, verifyUser, obtenerDashboardPersonal, registrarIngreso} from "../controller/user.controller.js";
+import {registerUser, loginUser, verifyUser, obtenerDashboardPersonal, registrarIngreso, registrarGasto, obtenerCategorias} from "../controller/user.controller.js";
 import { authMiddleware } from "../middleware/auth.middleware.js";
 
 const router = express.Router();
@@ -11,6 +11,10 @@ router.post("/login", loginUser);
 router.get("/verify", verifyUser);
 
 router.post("/ingresos", authMiddleware, registrarIngreso);
+
+router.post("/gastos", authMiddleware, registrarGasto);
+
+router.get('/categorias', authMiddleware, obtenerCategorias);
 
 router.get("/resumen", authMiddleware, obtenerDashboardPersonal);
 

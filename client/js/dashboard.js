@@ -22,7 +22,18 @@ export const DOM = {
     selectCategoria: document.getElementById('movimiento-categoria'),
     btnGuardar: document.getElementById('btn-guardar-movimiento'),
     btnCerrarModal: document.getElementById('btn-cerrar-modal'),
-    btnCancelarModal: document.getElementById('btn-cancelar-modal')
+    btnCancelarModal: document.getElementById('btn-cancelar-modal'),
+
+        // Modal Configuración
+    btnConfiguracion: document.getElementById('btn-configuracion'),
+    modalConfig: document.getElementById('modal-configuracion'),
+    formConfig: document.getElementById('form-configuracion'),
+    btnCerrarConfig: document.getElementById('btn-cerrar-config'),
+    btnCancelarConfig: document.getElementById('btn-cancelar-config'),
+    inputAvatar: document.getElementById('config-avatar'),
+    previewAvatar: document.getElementById('preview-avatar'),
+    inputPassActual: document.getElementById('config-password-actual'),
+    inputPassNueva: document.getElementById('config-password-nueva')
 };
 
 document.addEventListener('DOMContentLoaded', async () => {

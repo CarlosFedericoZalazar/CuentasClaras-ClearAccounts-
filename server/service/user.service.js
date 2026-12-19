@@ -8,5 +8,7 @@ export const {
   loginUserService,
   getUserService,
   getDashboardPersonalData,
-  registrarIngresoService
+  registrarIngresoService,
+  registrarGastoService,
+  obtenerCategoriasService
 } = activeService;

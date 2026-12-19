@@ -197,7 +197,10 @@ export const getDashboardPersonalData = async (usuarioId) => {
                 attributes: ['nombre']
             }
         ],
-        order: [['fecha', 'DESC']],
+        order: [
+            ['fecha', 'DESC'],
+            ['id', 'DESC'] // <--- Desempata por el último creado
+        ],
         limit: 5
     });
 
@@ -207,7 +210,7 @@ export const getDashboardPersonalData = async (usuarioId) => {
         movimientos
     };
 };
-
+// INGRESOS
 export const registrarIngresoService = async ({
   usuarioId,
   cuentaId,
@@ -248,4 +251,60 @@ export const registrarIngresoService = async ({
 });
 
   return nuevoIngreso;
+};
+// EGRESOS
+export const registrarGastoService = async ({
+  usuarioId,
+  cuentaId,
+  categoriaId,
+  monto,
+  descripcion,
+  fecha,
+  comprobanteUrl,
+}) => {
+  // 1. Buscar la cuenta (específica o personal por defecto)
+  let cuenta;
+  if (cuentaId) {
+    cuenta = await Cuenta.findByPk(cuentaId);
+  } else {
+    cuenta = await Cuenta.findOne({ where: { creado_por: usuarioId } });
+  }
+
+  if (!cuenta) {
+    throw new Error("Cuenta no encontrada para este usuario");
+  }
+
+  // 2. Validar que la categoría exista y que sea de tipo GASTO
+  if (categoriaId) {
+    const categoria = await Categoria.findByPk(categoriaId);
+    if (!categoria) {
+      throw new Error("La categoría seleccionada no existe");
+    }
+    if (categoria.tipo !== "GASTO") {
+      throw new Error("La categoría seleccionada no corresponde a un gasto");
+    }
+  }
+
+  // 3. Crear el gasto en MySQL
+  const nuevoGasto = await Movimiento.create({
+    cuenta_id: cuenta.id,
+    pagado_por: usuarioId,
+    categoria_id: categoriaId || null,
+    tipo: "GASTO",
+    monto: Number(monto),
+    descripcion: descripcion?.trim() || "Gasto",
+    comprobante_url: comprobanteUrl || null,
+    fecha: fecha || new Date(),
+  });
+
+  return nuevoGasto;
+};
+// TRAEMOS LAS CATEGORIAS EXISTENTES 
+export const obtenerCategoriasService = async (tipo) => {
+  const where = tipo ? { tipo: tipo.toUpperCase() } : {};
+  return await Categoria.findAll({
+    where,
+    attributes: ['id', 'nombre', 'tipo', 'icono', 'color'],
+    order: [['nombre', 'ASC']],
+  });
 };
