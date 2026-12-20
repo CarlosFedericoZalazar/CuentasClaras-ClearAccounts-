@@ -1,4 +1,5 @@
 import { Sequelize } from 'sequelize';
+import mysql2 from 'mysql2';
 
 export const sequelize = new Sequelize(
   process.env.AIVEN_DB_NAME,
@@ -8,6 +9,7 @@ export const sequelize = new Sequelize(
     host: process.env.AIVEN_DB_HOST,
     port: Number(process.env.AIVEN_DB_PORT),
     dialect: 'mysql',
+    dialectModule: mysql2,
     logging: false,
     dialectOptions: {
       ssl: {
