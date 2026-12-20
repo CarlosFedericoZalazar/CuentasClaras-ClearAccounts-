@@ -15,3 +15,4 @@
 /* 3. Vistas / Páginas */
 @import './pages/auth.css';
 @import './pages/dashboard.css';
+@import './components/modal.css';

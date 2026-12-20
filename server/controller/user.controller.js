@@ -1,5 +1,21 @@
-import { registrarUsuarioService, verificarUsuarioService, loginUserService, getDashboardPersonalData, registrarIngresoService, registrarGastoService, obtenerCategoriasService } from "../service/user.service.js";
-import { generarToken, enviarEmailVerificacion, verificarToken } from "../tools/resend.mail.js";
+import {
+  registrarUsuarioService,
+  verificarUsuarioService,
+  loginUserService,
+  getDashboardPersonalData,
+  registrarIngresoService,
+  registrarGastoService,
+  obtenerCategoriasService,
+  actualizarPerfilService,
+  solicitarRecuperacionPasswordService,
+  restablecerPasswordService,
+} from "../service/user.service.js";
+import {
+  generarToken,
+  enviarEmailVerificacion,
+  enviarEmailRecuperacion,
+  verificarToken,
+} from "../tools/resend.mail.js";
 
 export const registerUser = async (req, res) => {
   try {
@@ -191,5 +207,84 @@ export const obtenerCategorias = async (req, res) => {
   } catch (error) {
     console.error('Error al obtener categorías:', error);
     res.status(500).json({ mensaje: 'Error al obtener las categorías' });
+  }
+};
+
+// ACTUALIZAR PERFIL
+export const actualizarPerfil = async (req, res) => {
+  try {
+    const usuarioId = req.user.id;
+    const { passwordActual, passwordNueva } = req.body;
+    const fileBuffer = req.file ? req.file.buffer : null;
+
+    const usuarioActualizado = await actualizarPerfilService({
+      usuarioId,
+      fileBuffer,
+      passwordActual,
+      passwordNueva,
+    });
+
+    res.status(200).json({
+      mensaje: 'Perfil actualizado correctamente',
+      usuario: usuarioActualizado,
+    });
+  } catch (error) {
+    console.error('Error al actualizar perfil:', error);
+    res.status(400).json({
+      mensaje: 'No se pudo actualizar el perfil',
+      error: error.message,
+    });
+  }
+};
+
+// SOLICITAR RECUPERACIÓN DE CONTRASEÑA
+export const forgotPassword = async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    if (!email) {
+      return res.status(400).json({ mensaje: "El correo electrónico es obligatorio" });
+    }
+
+    const resultado = await solicitarRecuperacionPasswordService(email.trim().toLowerCase());
+
+    if (resultado) {
+      await enviarEmailRecuperacion(resultado.email, resultado.token);
+    }
+
+    // Por seguridad, siempre respondemos 200 aunque el correo no exista en la BD
+    res.status(200).json({
+      mensaje: "Si el correo está registrado, te enviamos un enlace para restablecer tu contraseña",
+    });
+  } catch (error) {
+    console.error("Error en forgotPassword:", error);
+    res.status(500).json({
+      mensaje: "Error al procesar la solicitud de recuperación",
+      error: error.message,
+    });
+  }
+};
+
+// RESTABLECER CONTRASEÑA CON TOKEN
+export const resetPassword = async (req, res) => {
+  try {
+    const { token, passwordNueva } = req.body;
+
+    if (!token || !passwordNueva) {
+      return res.status(400).json({
+        mensaje: "El token y la nueva contraseña son obligatorios",
+      });
+    }
+
+    const resultado = await restablecerPasswordService(token, passwordNueva);
+
+    res.status(200).json({
+      mensaje: resultado.message,
+    });
+  } catch (error) {
+    console.error("Error en resetPassword:", error);
+    res.status(400).json({
+      mensaje: error.message,
+    });
   }
 };

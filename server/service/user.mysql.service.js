@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+import crypto from "crypto";
 import jwt from "jsonwebtoken";
 import {
   Usuario,
@@ -10,6 +11,7 @@ import {
 import { sequelize } from "../db/sequelize/connection.js";
 
 import { Op, fn, col } from 'sequelize';
+import { uploadToCloudinary } from './cloudinary.service.js';
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
@@ -308,3 +310,87 @@ export const obtenerCategoriasService = async (tipo) => {
     order: [['nombre', 'ASC']],
   });
 };
+
+export const actualizarPerfilService = async ({
+  usuarioId,
+  fileBuffer,
+  passwordActual,
+  passwordNueva,
+}) => {
+  const usuario = await Usuario.findByPk(usuarioId);
+  if (!usuario) {
+    throw new Error('Usuario no encontrado');
+  }
+
+  // 1. Si subió un nuevo avatar, lo enviamos a Cloudinary
+    // 1. Si subió un nuevo avatar, lo enviamos a Cloudinary con su ID
+  if (fileBuffer) {
+    const { url } = await uploadToCloudinary(fileBuffer, {
+      folder: 'cuentas-claras/avatars',
+      publicId: `usuario_${usuario.id}`,
+    });
+    usuario.avatar_url = url;
+  }
+
+
+  // 2. Si quiere cambiar la contraseña
+  if (passwordActual && passwordNueva) {
+    const passwordValida = await bcrypt.compare(passwordActual, usuario.password_hash);
+    if (!passwordValida) {
+      throw new Error('La contraseña actual es incorrecta');
+    }
+    usuario.password_hash = await bcrypt.hash(passwordNueva, 10);
+  }
+
+  await usuario.save();
+
+  return {
+    id: usuario.id,
+    nombre: usuario.nombre,
+    email: usuario.email,
+    avatar_url: usuario.avatar_url,
+  };
+};
+
+// SOLICITAR RECUPERACIÓN DE CONTRASEÑA
+export const solicitarRecuperacionPasswordService = async (email) => {
+  const user = await Usuario.findOne({ where: { email } });
+
+  // Por seguridad, si no existe no lanzamos error para no revelar correos registrados
+  if (!user) {
+    return null;
+  }
+
+  const token = crypto.randomBytes(32).toString("hex");
+  const expira = new Date(Date.now() + 60 * 60 * 1000); // 1 hora
+
+  user.token_recuperacion = token;
+  user.token_recuperacion_expira = expira;
+  await user.save();
+
+  return { email: user.email, token };
+};
+
+// RESTABLECER CONTRASEÑA CON EL TOKEN
+export const restablecerPasswordService = async (token, passwordNueva) => {
+  const user = await Usuario.findOne({
+    where: {
+      token_recuperacion: token,
+      token_recuperacion_expira: {
+        [Op.gt]: new Date(), // Que todavía no haya expirado
+      },
+    },
+  });
+
+  if (!user) {
+    throw new Error("El enlace de recuperación es inválido o ha expirado");
+  }
+
+  user.password_hash = await bcrypt.hash(passwordNueva, 10);
+  user.token_recuperacion = null;
+  user.token_recuperacion_expira = null;
+  await user.save();
+
+  return { message: "Contraseña actualizada correctamente" };
+};
+

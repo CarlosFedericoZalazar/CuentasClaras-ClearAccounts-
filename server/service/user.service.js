@@ -10,5 +10,8 @@ export const {
   getDashboardPersonalData,
   registrarIngresoService,
   registrarGastoService,
-  obtenerCategoriasService
+  obtenerCategoriasService,
+  actualizarPerfilService,
+  solicitarRecuperacionPasswordService,
+  restablecerPasswordService,
 } = activeService;

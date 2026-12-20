@@ -36,3 +36,32 @@ export const registrarUsuario = async (usuario) => {
     throw error;
   }
 };
+
+export const solicitarRecuperacionApi = async (email) => {
+  const res = await fetch(`${API_BASE_URL}/api/auth/forgot-password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email }),
+  });
+
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.mensaje || "No se pudo procesar la solicitud");
+  }
+  return data;
+};
+
+
+export const restablecerPasswordApi = async (token, passwordNueva) => {
+  const res = await fetch(`${API_BASE_URL}/api/auth/reset-password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token, passwordNueva }),
+  });
+
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.mensaje || "No se pudo restablecer la contraseña");
+  }
+  return data;
+};

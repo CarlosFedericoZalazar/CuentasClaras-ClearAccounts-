@@ -6,9 +6,12 @@ import {
   renderizarDashboard
 } from "./dashboardRender.js";
 
+import { mostrarError, mostrarExito } from "./utils/notificaciones.js";
+
 import {
   crearMovimiento,
   obtenerResumenCuenta,
+  actualizarPerfil
 } from "./services/dashboardApi.js";
 
 export function inicializarEventos(DOM) {
@@ -50,8 +53,9 @@ export function inicializarEventos(DOM) {
       // Refrescar dashboard con los nuevos totales y movimientos
       const datosActualizados = await obtenerResumenCuenta();
       renderizarDashboard(DOM, datosActualizados);
+      mostrarExito("Movimiento registrado con éxito.");
     } catch (error) {
-      console.error("Error al guardar movimiento:", error);
+      mostrarError("Error al guardar movimiento:", error);
       alert(error.message);
     }
   });
@@ -137,13 +141,20 @@ export function inicializarEventos(DOM) {
       formData.append("passwordNueva", passwordNueva);
     }
 
-    console.log("Listo para enviar al backend (FormData):", {
-      tieneAvatar: !!archivoAvatar,
-      cambiaPassword: !!passwordNueva
-    });
+    try {
+      const respuesta = await actualizarPerfil(formData);
 
-    // Próximo paso: llamar a la función de dashboardApi.js que hace el PUT/PATCH
-    cerrarModalConfig(DOM);
+      // Si se actualizó el avatar, lo reflejamos al instante en el header
+      if (respuesta.usuario?.avatar_url) {
+        DOM.avatarUserHeader.src = respuesta.usuario.avatar_url;
+      }
+
+      mostrarExito(respuesta.mensaje || 'Perfil actualizado correctamente');
+      cerrarModalConfig(DOM);
+    } catch (error) {
+      console.error('Error al actualizar perfil:', error);
+      mostrarError(error.message);
+    }
   });
 
 }

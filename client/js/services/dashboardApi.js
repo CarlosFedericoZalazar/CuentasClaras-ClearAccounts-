@@ -62,3 +62,22 @@ export async function crearMovimiento(tipo, datos) {
   }
   return data;
 }
+
+//actualizar perfil
+export async function actualizarPerfil(formData) {
+  const token = localStorage.getItem('token');
+
+  const response = await fetch(`${API_BASE_URL}/api/auth/perfil`, {
+    method: 'PUT',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    body: formData,
+  });
+
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error(data.error || data.mensaje || 'Error al actualizar el perfil');
+  }
+  return data;
+}

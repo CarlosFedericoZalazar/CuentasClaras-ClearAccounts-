@@ -43,6 +43,24 @@
     align-self: flex-start;
 }
 
+#showPasswordContainer {
+    display: flex;
+    align-items: center;
+    margin-top: 0rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: #333;
+    gap: 0.5rem;
+    background-color: #efe5e5;
+    border-radius: 5px;
+    padding: 0.2rem;
+}
+
+#showPasswordCheckbox {
+    width: 16px;
+    height: 16px;
+}
+
 @media (max-width: 480px) {
     .auth-main {
         align-items: start;

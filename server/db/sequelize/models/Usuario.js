@@ -12,6 +12,8 @@ export const Usuario = sequelize.define(
     avatar_url: { type: DataTypes.TEXT, allowNull: true },
     verificado: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
     token_verificacion: { type: DataTypes.STRING(255), allowNull: true },
+    token_recuperacion: { type: DataTypes.STRING(255), allowNull: true, defaultValue: null },
+    token_recuperacion_expira: { type: DataTypes.DATE, allowNull: true, defaultValue: null },
     creado_en: { type: DataTypes.DATE, defaultValue: DataTypes.NOW },
   },
   {
