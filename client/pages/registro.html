@@ -3,44 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro</title>
+    <title>Registro | CuentasClaras</title>
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="icon" type="image/x-icon" href="../img/icono.png">
 </head>
 <body class="auth-body">
     <main class="auth-main">
         <header>
-            <h1>
-                REGISTRO
-            </h1>
+            <h1>REGISTRO</h1>
         </header>
-        <form id="registerForm">
+
+        <form id="registerForm" class="auth-form">
             <div id="div-nombre">
-                <div>
-                    <label class="label-inputs" for="name">Nombre:</label>
+                <div class="form-group">
+                    <label class="label-inputs" for="name">Nombre</label>
                     <input class="text-input-name" type="text" id="name" name="nombre" placeholder="Nombre" required>
                 </div>
-                 <div>
-                     <label class="label-inputs" for="lastName">Apellido:</label>
-                     <input class="text-input-name" type="text" id="lastName" name="apellido" placeholder="Apellido" required>
-                </div>   
+                <div class="form-group">
+                    <label class="label-inputs" for="lastName">Apellido</label>
+                    <input class="text-input-name" type="text" id="lastName" name="apellido" placeholder="Apellido" required>
+                </div>
             </div>
-            <label class="label-inputs" for="email">Correo electrónico:</label>
-            <input class="text-input" type="email" id="email" name="email" placeholder="tu@email.com" required>
-            
-            <label class="label-inputs" for="password">Password:</label>
-            <div class="password-wrapper">
-                <input class="text-input" type="password" id="password" name="password" placeholder="password" required>
-                <button class="button-password" type="button" id="togglePassword" aria-label="Mostrar contraseña">👁️</button>
+
+            <div class="form-group">
+                <label class="label-inputs" for="email">Correo electrónico</label>
+                <input class="text-input" type="email" id="email" name="email" placeholder="tu@email.com" required>
             </div>
-            <div class="password-wrapper">
-                <input class="text-input" type="password" id="password-confirm" name="password" placeholder="Confirmar password" required>
-                <button class="button-password" type="button" id="togglePasswordConfirm" aria-label="Mostrar contraseña">👁️</button>
+
+            <div class="form-group">
+                <label class="label-inputs" for="password">Contraseña</label>
+                <div class="password-wrapper">
+                    <input class="text-input" type="password" id="password" name="password" placeholder="Tu contraseña" required>
+                    <button class="button-password" type="button" id="togglePassword" aria-label="Mostrar contraseña">👁️</button>
+                </div>
             </div>
-            
+
+            <div class="form-group">
+                <label class="label-inputs" for="password-confirm">Confirmar contraseña</label>
+                <div class="password-wrapper">
+                    <input class="text-input" type="password" id="password-confirm" name="passwordConfirm" placeholder="Repetí tu contraseña" required>
+                    <button class="button-password" type="button" id="togglePasswordConfirm" aria-label="Mostrar contraseña">👁️</button>
+                </div>
+            </div>
+
             <button type="submit" id="registerBtn" class="btn-auth">Registrarse</button>
+
+            <div class="links">
+                <a href="../index.html">¿Ya tenés cuenta? Iniciá sesión</a>
+            </div>
         </form>
     </main>
+
     <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
     <script type="module" src="../js/registro.js"></script>
 </body>

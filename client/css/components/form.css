@@ -1,11 +1,23 @@
-form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    /* QUITAMOS height fijo */
-    background-color: #f2f3f5;
-    padding: 1.5rem;
-    border-radius: 10px;
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.9rem;
+  background-color: var(--color-surface);
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
 }
 
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  text-align: left;
+}
+
+.label-inputs {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}

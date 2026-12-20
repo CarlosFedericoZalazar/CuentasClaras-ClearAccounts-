@@ -1,0 +1,30 @@
+:root {
+  /* Marca y estructura */
+  --color-primary: #1E293B;
+  --color-primary-hover: #334155;
+  --color-bg: #F1F5F9;
+  --color-surface: #FFFFFF;
+  --color-border: #CBD5E1;
+  --color-border-light: #E2E8F0;
+
+  /* Textos */
+  --color-text-main: #0F172A;
+  --color-text-muted: #64748B;
+  --color-text-inverse: #FFFFFF;
+
+  /* Semánticos */
+  --color-income: #10B981;
+  --color-income-hover: #059669;
+  --color-expense: #EF4444;
+  --color-expense-hover: #DC2626;
+  --color-accent: #3B82F6;
+  --color-accent-bg: #EFF6FF;
+
+  /* Bordes y sombras */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
+}

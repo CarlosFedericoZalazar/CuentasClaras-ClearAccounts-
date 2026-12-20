@@ -1,6 +1,7 @@
-/* css/base/layout.css */
 body {
-    background-color: #f0f1f3;
-    min-height: 100vh;
-    margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  min-height: 100vh;
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }

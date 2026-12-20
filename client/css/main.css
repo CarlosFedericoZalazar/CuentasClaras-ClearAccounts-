@@ -1,9 +1,6 @@
-/* =========================================
-   MAIN CSS - PUNTO DE ENTRADA (css/main.css)
-   ========================================= */
-
 /* 1. Base */
 @import './base/reset.css';
+@import './base/variables.css';
 @import './base/layout.css';
 
 /* 2. Componentes reutilizables */
@@ -11,8 +8,9 @@
 @import './components/form.css';
 @import './components/links.css';
 @import './components/textbox.css';
+@import './components/dropdown.css';
+@import './components/modal.css';
 
 /* 3. Vistas / Páginas */
 @import './pages/auth.css';
 @import './pages/dashboard.css';
-@import './components/modal.css';

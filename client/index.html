@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio</title>
+    <title>Inicio | CuentasClaras</title>
     <link rel="stylesheet" href="./css/main.css">
     <link rel="icon" type="image/x-icon" href="./img/icono.png">
 </head>
@@ -12,26 +12,30 @@
 <body class="auth-body">
     <main class="auth-main">
         <header>
-            <h1>
-                INICIO
-            </h1>
+            <h1>INICIO</h1>
         </header>
-        <form id="form-login">
-            <label class="label-inputs" for="email">Correo electrónico:</label>
-            <input class="text-input" type="email" id="email" name="email" placeholder="tu@email.com" required>
 
-            <label class="label-inputs" for="password">Password:</label>
-            <input class="text-input" type="password" id="password" name="password" placeholder="password" required>
+        <form id="form-login" class="auth-form">
+            <div class="form-group">
+                <label class="label-inputs" for="email">Correo electrónico</label>
+                <input class="text-input" type="email" id="email" name="email" placeholder="tu@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label class="label-inputs" for="password">Contraseña</label>
+                <input class="text-input" type="password" id="password" name="password" placeholder="Tu contraseña" required>
+            </div>
 
             <div id="showPasswordContainer">
-                <label for="showPasswordCheckbox">Mostrar contraseña</label>
                 <input type="checkbox" id="showPasswordCheckbox">
+                <label for="showPasswordCheckbox">Mostrar contraseña</label>
             </div>
 
             <button type="submit" id="ingresarBtn" class="btn-auth">Ingresar</button>
+
             <div class="links">
                 <a href="#" id="btn-olvide-password">¿Olvidaste tu contraseña?</a>
-                <a href="./pages/registro.html">REGISTRARSE</a>
+                <a href="./pages/registro.html">¿No tenés cuenta? Registrate</a>
             </div>
         </form>
 
@@ -39,24 +43,27 @@
         <dialog id="modal-recuperar" class="modal">
             <form id="form-recuperar" class="modal-form">
                 <div class="modal-header">
-                    <h2>Recuperar contraseña</h2>
-                    <button type="button" id="btn-cerrar-recuperar" class="btn-close">&times;</button>
+                    <h3>Recuperar contraseña</h3>
+                    <button type="button" id="btn-cerrar-recuperar" class="close-btn" aria-label="Cerrar">&times;</button>
                 </div>
 
-                <p>Ingresá tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.</p>
+                <p class="auth-subtitle">Ingresá tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.</p>
 
-                <label for="input-email-recuperar">Correo electrónico</label>
-                <input type="email" id="input-email-recuperar" placeholder="tu@correo.com" required />
+                <div class="form-group">
+                    <label class="label-inputs" for="input-email-recuperar">Correo electrónico</label>
+                    <input class="text-input" type="email" id="input-email-recuperar" placeholder="tu@correo.com" required>
+                </div>
 
                 <p id="mensaje-recuperar" style="display: none;"></p>
 
                 <div class="modal-actions">
-                    <button type="button" id="btn-cancelar-recuperar">Cancelar</button>
-                    <button type="submit" id="btn-enviar-recuperar">Enviar enlace</button>
+                    <button type="button" id="btn-cancelar-recuperar" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" id="btn-enviar-recuperar" class="btn btn-save">Enviar enlace</button>
                 </div>
             </form>
         </dialog>
     </main>
+
     <script src="./main.js" type="module"></script>
 </body>
 
