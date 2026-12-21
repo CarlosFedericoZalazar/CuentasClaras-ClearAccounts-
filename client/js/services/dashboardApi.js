@@ -1,4 +1,6 @@
-const API_BASE_URL = "http://localhost:3000";
+// const API_BASE_URL = "http://localhost:3000";
+const API_BASE_URL = "https://cuentasclaras-clearaccounts-server.vercel.app";
+
 
 export async function obtenerResumenCuenta() {
     const token = localStorage.getItem('token');

@@ -1,4 +1,5 @@
-const API_BASE_URL = "http://localhost:3000";
+// const API_BASE_URL = "http://localhost:3000";
+const API_BASE_URL = "https://cuentasclaras-clearaccounts-server.vercel.app";
 
 export const loginUser = async (email, password) => {
   const respuestaServidor = await fetch(`${API_BASE_URL}/api/auth/login`, {
